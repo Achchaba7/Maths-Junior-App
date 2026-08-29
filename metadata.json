@@ -1,0 +1,6 @@
+{
+  "name": "Maths Junior",
+  "description": "Application ludique d'apprentissage des mathématiques (addition, soustraction, multiplication posées en colonnes) avec jeux interactifs, niveaux progressifs et récompenses pour les élèves du primaire.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
