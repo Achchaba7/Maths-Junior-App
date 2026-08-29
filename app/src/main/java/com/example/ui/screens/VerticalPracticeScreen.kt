@@ -212,12 +212,6 @@ fun VerticalPracticeScreen(
                     )
                 }
 
-                // Mascot Feedback Message
-                MascotSpeechCard(
-                    message = mascotMessage,
-                    avatar = mascotAvatar
-                )
-
                 // Kid Keypad
                 KidKeypad(
                     onDigitClick = onDigitClick,
@@ -233,6 +227,12 @@ fun VerticalPracticeScreen(
                     onHintClick = onToggleHint,
                     isValidateEnabled = state.currentAnswerInput.isNotEmpty() || state.isAnswerChecked,
                     isNextButton = state.isAnswerChecked
+                )
+
+                // Mascot Feedback Message (déplacé en bas sous le clavier)
+                MascotSpeechCard(
+                    message = mascotMessage,
+                    avatar = mascotAvatar
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))

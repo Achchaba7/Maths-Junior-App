@@ -88,7 +88,6 @@ fun MathJuniorApp(
 
   val isTopLevelScreen = currentScreen in listOf(
       ActiveScreen.HOME,
-      ActiveScreen.CUSTOM_WORKSHOP,
       ActiveScreen.REWARDS_TROPHIES,
       ActiveScreen.STATS_PROFILE
   )
@@ -123,27 +122,6 @@ fun MathJuniorApp(
                     unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                 ),
                 modifier = Modifier.testTag("nav_item_home")
-            )
-
-            NavigationBarItem(
-                selected = currentScreen == ActiveScreen.CUSTOM_WORKSHOP,
-                onClick = { viewModel.navigateTo(ActiveScreen.CUSTOM_WORKSHOP) },
-                icon = {
-                  Icon(
-                      if (currentScreen == ActiveScreen.CUSTOM_WORKSHOP) Icons.Filled.EditCalendar else Icons.Outlined.EditCalendar,
-                      contentDescription = "Atelier",
-                      modifier = Modifier.height(22.dp)
-                  )
-                },
-                label = { Text("Atelier", fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.primary,
-                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                ),
-                modifier = Modifier.testTag("nav_item_workshop")
             )
 
             NavigationBarItem(

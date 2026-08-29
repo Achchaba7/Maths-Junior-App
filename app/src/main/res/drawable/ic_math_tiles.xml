@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Tile 1: Top-Left Blue Tile (Minus) -->
+    <path
+        android:pathData="M 28,20 H 45 A 8,8 0 0 1 53,28 V 45 A 8,8 0 0 1 45,53 H 28 A 8,8 0 0 1 20,45 V 28 A 8,8 0 0 1 28,20 Z"
+        android:fillColor="#3598DB" />
+    <!-- Minus Sign inside Blue Tile -->
+    <path
+        android:pathData="M 27,33.5 H 46 V 39.5 H 27 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Tile 2: Top-Right Red Tile (Plus) -->
+    <path
+        android:pathData="M 63,20 H 80 A 8,8 0 0 1 88,28 V 45 A 8,8 0 0 1 80,53 H 63 A 8,8 0 0 1 55,45 V 28 A 8,8 0 0 1 63,20 Z"
+        android:fillColor="#E72728" />
+    <!-- Plus Sign inside Red Tile -->
+    <path
+        android:pathData="M 68.5,25 H 74.5 V 48 H 68.5 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M 60,33.5 H 83 V 39.5 H 60 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Tile 3: Bottom-Left Green Tile (Multiplication) -->
+    <path
+        android:pathData="M 28,55 H 45 A 8,8 0 0 1 53,63 V 80 A 8,8 0 0 1 45,88 H 28 A 8,8 0 0 1 20,80 V 63 A 8,8 0 0 1 28,55 Z"
+        android:fillColor="#4BB885" />
+    <!-- Multiplication Sign inside Green Tile -->
+    <group
+        android:pivotX="36.5"
+        android:pivotY="71.5"
+        android:rotation="45">
+        <path
+            android:pathData="M 33.5,60 H 39.5 V 83 H 33.5 Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M 25,68.5 H 48 V 74.5 H 25 Z"
+            android:fillColor="#FFFFFF" />
+    </group>
+
+    <!-- Tile 4: Bottom-Right Yellow Tile (Equal) -->
+    <path
+        android:pathData="M 63,55 H 80 A 8,8 0 0 1 88,63 V 80 A 8,8 0 0 1 80,88 H 63 A 8,8 0 0 1 55,80 V 63 A 8,8 0 0 1 63,55 Z"
+        android:fillColor="#F5B800" />
+    <!-- Equal Sign inside Yellow Tile -->
+    <path
+        android:pathData="M 62,65 H 81 V 70 H 62 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M 62,73 H 81 V 78 H 62 Z"
+        android:fillColor="#FFFFFF" />
+
+</vector>

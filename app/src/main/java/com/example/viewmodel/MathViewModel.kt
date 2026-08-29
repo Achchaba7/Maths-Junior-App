@@ -13,6 +13,7 @@ import com.example.model.DifficultyLevel
 import com.example.model.OperationType
 import com.example.model.VerticalProblem
 import com.example.util.MathProblemGenerator
+import com.example.util.SoundManager
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -86,6 +87,7 @@ data class CustomWorkshopState(
 class MathViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository: MathRepository
+    val soundManager = SoundManager(application)
 
     val userProgress: StateFlow<UserProgressEntity>
     val historyRecords = MutableStateFlow<List<com.example.data.entity.HistoryRecordEntity>>(emptyList())
@@ -222,19 +224,21 @@ class MathViewModel(application: Application) : AndroidViewModel(application) {
             showConfetti = isCorrect
         )
 
+        soundManager.playEncouragement(isSuccess = isCorrect)
+
         if (isCorrect) {
             val compliments = listOf(
-                "Superbe calcul ! Tu es très fort(e) !",
                 "Bravo ! C'est exactement le bon résultat !",
-                "Excellent ! Ton calcul posé est parfait !",
-                "Magnifique ! Une bonne réponse de plus !"
+                "Bien ! Tu me surprends !",
+                "Waw, magnifique calcul posé !",
+                "Super travail ! Continue comme ça !"
             )
             _mascotMessage.value = compliments.random()
         } else {
             val encouragement = listOf(
-                "Oups, ce n'est pas tout à fait ça. La bonne réponse est ${problem.expectedResult}.",
-                "Pas de souci ! Regarde la solution (${problem.expectedResult}) et réessaie au prochain !",
-                "Presque ! Prends ton temps pour recompter les retenues."
+                "Hein ? Regarde bien la solution (${problem.expectedResult}) et continue !",
+                "Presque ! Tu vas y arriver au prochain !",
+                "Courage ! Prends ton temps pour recompter les retenues."
             )
             _mascotMessage.value = encouragement.random()
         }
@@ -400,6 +404,16 @@ class MathViewModel(application: Application) : AndroidViewModel(application) {
         val newStreak = if (isCorrect) current.streak + 1 else 0
         val newTotal = current.totalAnswered + 1
 
+        if (isCorrect) {
+            if (newStreak >= 3) {
+                soundManager.playStreakEncouragement()
+            } else {
+                soundManager.playEncouragement(isSuccess = true, customPhrase = listOf("Bien !", "Bravo !", "Continue !", "Waw !", "Trop fort !").random())
+            }
+        } else {
+            soundManager.playEncouragement(isSuccess = false, customPhrase = listOf("Courage !", "Continue !", "Presque !").random())
+        }
+
         val nextOp = listOf(OperationType.ADDITION, OperationType.SUBTRACTION, OperationType.MULTIPLICATION).random()
         val nextLevel = if (newScore > 50) DifficultyLevel.LEVEL_3 else DifficultyLevel.LEVEL_2
         val nextProblem = MathProblemGenerator.generateProblem(nextOp, nextLevel)
@@ -519,7 +533,9 @@ class MathViewModel(application: Application) : AndroidViewModel(application) {
                 balloons = newBalloons
             )
             _mascotMessage.value = "Boum ! Ballon éclaté ! Continue !"
+            soundManager.playEncouragement(isSuccess = true, customPhrase = listOf("Bien !", "Bravo !", "Waw !", "Génial !").random())
         } else {
+            soundManager.playEncouragement(isSuccess = false, customPhrase = listOf("Presque !", "Courage !", "Continue !").random())
             val newLives = current.lives - 1
             if (newLives <= 0) {
                 val stars = when {
@@ -629,12 +645,19 @@ class MathViewModel(application: Application) : AndroidViewModel(application) {
             explanation = explanation
         )
 
+        soundManager.playEncouragement(isSuccess = isCorrect)
+
         if (isCorrect) {
             viewModelScope.launch {
                 val user = userProgress.value
                 repository.saveProgress(user.copy(totalStars = user.totalStars + 1))
             }
         }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        soundManager.destroy()
     }
 
     // --- REWARDS & AVATARS ---
